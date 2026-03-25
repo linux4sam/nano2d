@@ -1,0 +1,21 @@
+obj-m := nano2d.o
+
+ccflags-y := \
+	-I$(src)/../inc \
+	-I$(src)/../inc/shared \
+	-I$(src)/../nano2D/linux \
+	-I$(src) \
+	-I$(src)/linux
+
+nano2d-y := \
+	linux/nano2D_kernel_debugfs.o \
+	linux/nano2D_kernel_driver.o \
+	linux/nano2D_kernel_os.o \
+	linux/platform/microchip/gc_hal_kernel_platform_microchip.o \
+	nano2D_kernel.o \
+	nano2D_kernel_common.o \
+	nano2D_kernel_db.o \
+	nano2D_kernel_event.o \
+	nano2D_kernel_hardware.o \
+	nano2D_kernel_mmu.o \
+	nano2D_kernel_vidmem.o
